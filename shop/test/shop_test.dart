@@ -41,10 +41,10 @@ void main() {
     });
 
     test('#3. getDiscountRate should return correct rates', () {
-      expect(getDiscountRate(0), AppConstants.noDiscountRate);
-      expect(getDiscountRate(2), AppConstants.discountTier2Rate);
-      expect(getDiscountRate(4), AppConstants.discountTier4Rate);
-      expect(getDiscountRate(10), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(0, 0), AppConstants.noDiscountRate);
+      expect(getDiscountRate(2, 2), AppConstants.discountTier2Rate);
+      expect(getDiscountRate(4, 4), AppConstants.discountTier4Rate);
+      expect(getDiscountRate(10, 1000), AppConstants.discountTier4Rate);
     });
 
     test('#4. calculateDiscountAmount should compute discount correctly', () {
@@ -117,7 +117,7 @@ void main() {
         ),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length);
+      final discountRate = getDiscountRate(cart.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
@@ -150,7 +150,7 @@ void main() {
         ),
       ];
       final subtotal = calculateSubtotal(catalog);
-      final discountRate = getDiscountRate(catalog.length);
+      final discountRate = getDiscountRate(catalog.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 
@@ -168,7 +168,7 @@ void main() {
         ),
       ];
       final subtotal = calculateSubtotal(cart);
-      final discountRate = getDiscountRate(cart.length);
+      final discountRate = getDiscountRate(cart.length, subtotal);
       final discountAmount = calculateDiscountAmount(subtotal, discountRate);
       final finalTotal = calculateFinalTotal(subtotal, discountAmount);
 

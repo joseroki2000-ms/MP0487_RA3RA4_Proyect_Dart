@@ -32,8 +32,11 @@ double calculateSubtotal(List<Product> cart) {
 ///
 /// [cartLength] The number of items in the cart
 /// Returns the discount rate as a decimal (0.0 to 1.0)
-double getDiscountRate(int cartLength) {
-  if (cartLength >= AppConstants.discountTier4ItemsThreshold) {
+double getDiscountRate(int cartLength, double subtotal) {
+  if (cartLength >= AppConstants.discountTier5ItemsThreshold &&
+      subtotal >= 1000) {
+    return AppConstants.discountTier5Rate;
+  } else if (cartLength >= AppConstants.discountTier4ItemsThreshold) {
     return AppConstants.discountTier4Rate;
   } else if (cartLength >= AppConstants.discountTier2ItemsThreshold) {
     return AppConstants.discountTier2Rate;
